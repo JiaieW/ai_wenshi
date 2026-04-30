@@ -1,0 +1,119 @@
+story_info:
+  title: "惨绿少年"
+  mode: "四张连环画（四次出图）"
+  goal: "由同一故事拆分为4张独立画面，按时间顺序叙事"
+  output_language: "中文"
+  note: "每一张图都是完整单图，不做四格拼贴，不出现分镜边框"
+
+global_style:
+  art_style: "精致日漫画风，写实偏少年漫，线条干净，表情细腻"
+  era: "唐代"
+  scene_base: "同一座侍郎府邸（内室、花厅、宴厅）"
+  color_palette: "深木、暗朱、米白窗纸、青铜暖光"
+  consistency:
+    - "潘孟阳在第1、2、4张必须同一面容、同一发式、同一官服、同一胡须造型"
+    - "潘母在四张中保持同一面容、同一发髻、同一服饰"
+    - "杜黄裳固定淡绿袍（惨绿），青年无须，气质清秀沉静"
+    - "除第1张外，不出现任何角色牌"
+
+characters:
+  - name: "户部侍郎 潘孟阳"
+    appearance: "中年男性，唐式幞头，官常服，仪态端正；胡须固定为短须造型"
+    personality: "自信、略不服劝"
+  - name: "潘母"
+    appearance: "老年女性，素雅深衣，高髻，神色沉稳"
+    personality: "慈爱、多虑、有识人之明"
+  - name: "杜黄裳（末座惨绿少年）"
+    appearance: "青年男子，面容俊朗无须，淡绿袍，坐姿端正"
+    personality: "沉静出众"
+
+text_rules:
+  authority: "所有对白必须与 dialogue_table 逐字一致"
+  hard_rules:
+    - "禁止改字、漏字、多字、同音替换、繁简混杂"
+    - "对话框内只写台词，不写说话人前缀"
+    - "每张图仅放该场景对应对白，不提前泄露后续台词"
+
+image_sequence:
+  image1:
+    title: "母忧子位"
+    scene: "府邸内室，潘母当面劝诫潘孟阳"
+    composition: "半身到中景双人构图，氛围克制"
+    must_include:
+      - "潘孟阳身侧角色牌：户部侍郎 潘孟阳"
+      - "潘母身侧角色牌：潘母"
+      - "仅一枚对白气泡，给潘母"
+    dialogue:
+      - "以尔人材而在丞郎之位，吾惧祸之必至也"
+    negative:
+      - "不要出现第三人"
+      - "不要出现宴席"
+
+  image2:
+    title: "提议会客"
+    scene: "同一内室，潘孟阳略不服，潘母提议会同列"
+    composition: "双人对话，中近景，机位可略变"
+    must_include:
+      - "无角色牌"
+      - "潘孟阳服饰与胡须延续image1"
+      - "仅一枚对白气泡，给潘母"
+    dialogue:
+      - "不然，试会尔同列，吾观之"
+    negative:
+      - "不要出现杜黄裳"
+      - "不要出现第三人台词"
+
+  image3:
+    title: "隔帘观宴"
+    scene: "宴厅长案，宾客列坐；帘后潘母观席，末座淡绿少年突出"
+    composition: "横向群像构图，视觉焦点放在末座淡绿少年"
+    must_include:
+      - "潘母在帘后或屏后可见"
+      - "两枚对白气泡都来自潘母，气泡尾巴都指向潘母"
+      - "不出现角色牌"
+      - "潘孟阳不出现在画面内"
+    dialogue:
+      - "皆尔之俦也，不足忧矣"
+      - "末坐惨绿少年何人也？"
+    negative:
+      - "不要把对白尾巴指向杜黄裳"
+      - "不要出现其他角色对白"
+
+  image4:
+    title: "点名卿相"
+    scene: "回到内室，潘孟阳作答，潘母笃定赞许"
+    composition: "双人中景，情绪收束"
+    must_include:
+      - "无角色牌"
+      - "潘孟阳形象与image1、image2一致"
+      - "两枚对白，先潘孟阳后潘母"
+    dialogue:
+      - "补阙杜黄裳。"
+      - "此人全别，必是有名卿相"
+    negative:
+      - "不要出现宴席场景"
+
+dialogue_table:
+  - image: "image1"
+    speaker: "潘母"
+    text: "以尔人材而在丞郎之位，吾惧祸之必至也"
+  - image: "image2"
+    speaker: "潘母"
+    text: "不然，试会尔同列，吾观之"
+  - image: "image3"
+    speaker: "潘母"
+    text: "皆尔之俦也，不足忧矣"
+  - image: "image3"
+    speaker: "潘母"
+    text: "末坐惨绿少年何人也？"
+  - image: "image4"
+    speaker: "潘孟阳"
+    text: "补阙杜黄裳。"
+  - image: "image4"
+    speaker: "潘母"
+    text: "此人全别，必是有名卿相"
+
+generator_hint:
+  use_method: "建议按 image1 -> image2 -> image3 -> image4 依次生成四次，每次只喂对应小节"
+  optional_seed_lock: "若模型支持，可固定seed并使用角色参考图，提高四张人物一致性"
+  negative_common: "watermark, logo, English text, typo Chinese, extra captions, panel border, grid line, collage layout"

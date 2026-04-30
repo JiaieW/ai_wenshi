@@ -1,0 +1,128 @@
+comic_info:
+  series: "三十六计"
+  chapter: "瞒天过海"
+  type: "四格漫画（中文）"
+  layout: "整张图为2x2均匀四格构图：用不存在的竖线、横线在画面中心将大图分成左上、右上、左下、右下四个等大区域；绝对不绘制任何真实边框或分隔线；仅靠构图与场景变化区分四格，保证均匀裁成四张图时每张边缘都无可见边界线"
+
+global_style:
+  art_style: "轻工笔 + 漫画线稿融合风（semi-gongbi + comic lineart）"
+  proportion: "半写实人物比例"
+  line: "干净细腻线稿，线条均匀稳定"
+  coloring: "平涂为主，轻微阴影（flat color + soft shading）"
+  palette: "低饱和国风色（赭红、深青、米白、暗金）"
+  lighting: "统一光源，柔和光影"
+  cleanliness: "无纹理、无颗粒、无噪点、无笔触"
+  keywords:
+    - "no texture"
+    - "no grain"
+    - "no noise"
+    - "no brush stroke"
+    - "clean lineart"
+    - "flat color"
+    - "soft shading"
+
+scene_consistency:
+  rule: "帐篷空间在panel2、3、4完全一致，仅状态变化"
+  structure: "海岸 → 封闭帐篷 → 同一帐篷（已在船上） → 掀帘见海"
+
+characters:
+  - name: "李世民"
+    role_tag: "李世民"
+    first_panel: 1
+    appearance: "唐代帝王，深色皇袍，沉稳"
+  - name: "薛仁贵"
+    role_tag: "薛仁贵"
+    first_panel: 2
+    appearance: "白袍武将，从容冷静"
+  - name: "群臣"
+    role_tag: null
+
+text_rules:
+  strict: true
+  narration_only:
+    - "李世民东征高句丽"
+    - "仁贵设宴如常，日复一日"
+    - "舟已入海，众人始觉"
+    - "常见，则不疑。"
+  dialogue_only:
+    - "渡海凶险，不可轻动"
+  role_tag_rule: "角色牌仅首次出现"
+  role_tag_rendering:
+    enabled: true
+    style: "古风人物角色牌（短标签）"
+    placement: "角色附近，不遮挡面部"
+    first_appearance_only: true
+    must_render_when_listed_in_role_tags: true
+    forbid_when_role_tags_empty: true
+  forbid_extra_text: true
+
+panels:
+  # 场景一：李世民以及群臣站在海岸边，李世民说：“渡海凶险，不可轻动”。旁白：李世民东征高句丽
+  panel1:
+    scene: "海岸边，远处海浪"
+    action:
+      - "李世民与群臣立于岸边"
+    expression:
+      - "沉思、忧虑"
+    role_tags:
+      - "李世民"
+    must_show_role_tag: true
+    narration: "李世民东征高句丽"
+    dialogues:
+      - "渡海凶险，不可轻动"
+
+  # 场景二：薛仁贵在大帐内这个封闭空间内安排宴饮井然有序。旁白：“仁贵设宴如常，日复一日”
+  panel2:
+    scene: "封闭大型帐篷内部（完全遮挡外部）"
+    action:
+      - "宴席整齐排列"
+      - "薛仁贵安排宴饮井然有序"
+    expression:
+      - "众人放松"
+    role_tags:
+      - "薛仁贵"
+    must_show_role_tag: true
+    narration: "仁贵设宴如常，日复一日"
+    constraints:
+      - "帐篷空间巨大"
+      - "看不到外部"
+
+  # 场景三：李世民及群臣正在场景二的大帐内宴饮，感觉到不平稳（此时已经替换成一个大船上的大帐了，但跟陆地的大帐一模一样）。旁白：“舟已入海，众人始觉”
+  panel3:
+    scene: "与panel2完全一致的帐篷"
+    action:
+      - "李世民及群臣继续宴饮"
+      - "酒杯晃动"
+      - "灯具摇晃"
+      - "人物微微失衡"
+    expression:
+      - "李世民与群臣察觉不平稳"
+    role_tags: []
+    must_show_role_tag: false
+    narration: "舟已入海，众人始觉"
+    constraints:
+      - "禁止出现海面"
+      - "必须与panel2一致"
+
+  # 场景四：李世民与群臣来到大帐边，掀开帘幕，发现甲板及大海。薛仁贵跪拜李世民请求饶恕。旁白在画面最上：“常见，则不疑。”
+  panel4:
+    scene: "同一帐篷被拉开帘幕，外面是甲板与大海"
+    action:
+      - "帘幕被掀开"
+      - "李世民与群臣望向海面"
+      - "薛仁贵跪拜请罪"
+    expression:
+      - "众人惊讶后镇定"
+    role_tags: []
+    must_show_role_tag: false
+    narration: "常见，则不疑。"
+    constraints:
+      - "海面与甲板清晰"
+      - "形成强反差"
+
+generation_constraints:
+  - "绝对无纹理、无噪点"
+  - "线条必须干净"
+  - "画面通透"
+  - "禁止写实油画风"
+  - "第三格为欺骗核心"
